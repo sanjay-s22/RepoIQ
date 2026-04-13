@@ -87,33 +87,34 @@ List all previously analyzed repos with metadata.
 
 ---
 
-## Output structure
+## Sample Output (example analysis of a repository)
+
+Full sample output is available in `sample_output.json`.
 
 ```json
 {
   "tech_stack": {
-    "languages": ["Python"],
-    "frameworks": ["FastAPI", "Streamlit"],
-    "libraries": []
+    "languages": ["C", "Python", "MATLAB"],
+    "frameworks": ["Vitis", "Xilinx Vivado", "OpenCV"]
   },
-  "architecture_pattern": "Microservices",
+  "architecture_pattern": "Embedded Systems",
   "code_quality": {
-    "overall_score": 82,
-    "file_organization": 16,
-    "naming_conventions": 14,
-    "error_handling": 16,
-    "documentation": 16,
-    "complexity": 20,
-    "rationale": "Well structured with good separation of concerns..."
+    "overall_score": 80,
+    "summary": "Well-organized code with good documentation, but improvements needed in error handling and complexity."
   },
   "risk_areas": [
     {
-      "file": "app.py",
-      "issue": "Hardcoded API key",
+      "file": "Vitis/SW_Implementation_ARM.c",
+      "issue": "Potential buffer overflow",
       "severity": "high"
+    },
+    {
+      "file": "Vitis/SW_Implementation_ARM.c",
+      "issue": "Potential memory leaks",
+      "severity": "medium"
     }
   ],
-  "summary": "A RAG-based document Q&A system..."
+  "summary": "FPGA-based image haze removal system using C and Vitis, with good structure but some performance and safety risks."
 }
 ```
 
@@ -123,14 +124,17 @@ List all previously analyzed repos with metadata.
 
 ```
 RepoIQ/
-├── main.py           # FastAPI app and endpoints
-├── fetcher.py        # GitHub API — tree fetch and file content
-├── chunker.py        # Text chunking with overlap and batch grouping
-├── analyzer.py       # Groq API calls — batch analysis and synthesis
-├── database.py       # SQLAlchemy models and session management
-├── config.py         # Environment variable loading
-├── requirements.txt
-└── .env.example
+├── .gitignore          # Git ignore rules
+├── README.md           # Project documentation
+├── analyzer.py         # Groq LLM calls: analysis + synthesis
+├── chunker.py          # Code chunking with overlap + batching
+├── config.py           # Environment variable handling
+├── database.py         # SQLAlchemy models + SQLite storage
+├── fetcher.py          # GitHub API: fetch repo tree + file contents
+├── main.py             # FastAPI app and API endpoints
+├── requirements.txt    
+└── sample_output.json  # Full example analysis output
+
 ```
 
 ---
